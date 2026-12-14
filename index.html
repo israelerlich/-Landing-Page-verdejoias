@@ -765,8 +765,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (lastFocused) lastFocused.focus();
     }
 
-    document.querySelectorAll('.js-open-form').forEach(function (el) {
-      el.addEventListener('click', openModal);
+    /* Os botoes levam direto ao WhatsApp, sem formulario (decisao de 13/12/2026).
+       O clique conta como lead para o Google Ads (evento gerar_lead no GTM)
+       e o proprio link wa.me abre a conversa com a mensagem pronta. */
+    document.querySelectorAll('.js-open-form, .wa-float').forEach(function (el) {
+      el.addEventListener('click', function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'gerar_lead' });
+      });
     });
     document.getElementById('modalClose').addEventListener('click', closeModal);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
