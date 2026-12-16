@@ -345,78 +345,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero-cta .btn { flex: 1; justify-content: center; }
   }
 
-  /* ===========================================================
-     MODAL — FORMULÁRIO DE CONTATO
-     =========================================================== */
-  .modal {
-    position: fixed; inset: 0; z-index: 200;
-    display: flex; align-items: center; justify-content: center; padding: 24px;
-    background: rgba(45, 52, 40, 0.55); backdrop-filter: blur(6px);
-    opacity: 0; visibility: hidden;
-    transition: opacity .4s var(--ease), visibility .4s var(--ease);
-  }
-  .modal.open { opacity: 1; visibility: visible; }
-  .modal-card {
-    position: relative; width: 100%; max-width: 460px;
-    background: var(--white); border-radius: var(--radius);
-    box-shadow: var(--shadow); border: 1px solid var(--line);
-    padding: 48px 40px 38px; text-align: center;
-    max-height: calc(100vh - 48px); overflow-y: auto;
-    transform: translateY(26px) scale(0.97);
-    transition: transform .45s var(--ease);
-  }
-  .modal.open .modal-card { transform: none; }
-  .modal-card::before {
-    content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-    width: 66px; height: 3px; border-radius: 0 0 4px 4px;
-    background: linear-gradient(90deg, var(--gold-light), var(--gold));
-  }
-  .modal-close {
-    position: absolute; top: 15px; right: 15px;
-    width: 38px; height: 38px; border-radius: 50%;
-    border: none; background: var(--bg); color: var(--text-soft);
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-    transition: all .35s var(--ease);
-  }
-  .modal-close:hover { background: var(--bg-warm); color: var(--green-deep); transform: rotate(90deg); }
-  .modal-close svg { width: 18px; height: 18px; }
-  .modal-head { margin-bottom: 26px; }
-  .modal-head .eyebrow { margin-bottom: 12px; }
-  .modal-head h3 { font-size: 1.7rem; font-weight: 500; line-height: 1.25; }
-  .modal-head p { color: var(--text-soft); font-size: 0.95rem; font-weight: 400; margin-top: 10px; }
-  .field { margin-bottom: 17px; text-align: left; }
-  .field label {
-    display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 1.3px;
-    text-transform: uppercase; color: var(--green-deep); margin-bottom: 7px;
-  }
-  .field input {
-    width: 100%; font-family: inherit; font-size: 1rem; color: var(--text);
-    padding: 14px 16px; border: 1.5px solid var(--line); border-radius: var(--radius-sm);
-    background: var(--bg);
-    transition: border-color .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
-  }
-  .field input::placeholder { color: #b6ada0; font-weight: 300; }
-  .field input:focus {
-    outline: none; border-color: var(--green-soft); background: var(--white);
-    box-shadow: 0 0 0 4px rgba(138, 154, 124, 0.16);
-  }
-  .modal form .btn { width: 100%; justify-content: center; margin-top: 6px; }
-  .modal-note {
-    display: flex; align-items: center; gap: 8px; justify-content: center;
-    margin-top: 18px; font-size: 0.8rem; color: var(--text-soft);
-  }
-  .modal-note svg { width: 15px; height: 15px; fill: var(--green-soft); flex: 0 0 15px; }
-  @keyframes modalUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .modal.open .modal-head { animation: modalUp .5s var(--ease) .08s backwards; }
-  .modal.open .field:nth-of-type(1) { animation: modalUp .5s var(--ease) .15s backwards; }
-  .modal.open .field:nth-of-type(2) { animation: modalUp .5s var(--ease) .21s backwards; }
-  .modal.open .field:nth-of-type(3) { animation: modalUp .5s var(--ease) .27s backwards; }
-  .modal.open form .btn { animation: modalUp .5s var(--ease) .33s backwards; }
-  .modal.open .modal-note { animation: modalUp .5s var(--ease) .39s backwards; }
-  @media (max-width: 560px) {
-    .modal-card { padding: 42px 24px 30px; }
-    .modal-head h3 { font-size: 1.45rem; }
-  }
 </style>
 </head>
 <body>
@@ -440,7 +368,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="#confianca">Nosso cuidado</a>
       <a href="#depoimentos">Depoimentos</a>
     </nav>
-    <a href="https://wa.me/5511930086808?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Eterniza%C3%A7%C3%A3o%20da%20Verde%20Joias." class="btn desk js-open-form" target="_blank" rel="noopener">
+    <a href="https://wa.me/5511930086808?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Eterniza%C3%A7%C3%A3o%20da%20Verde%20Joias." class="btn desk js-wa-lead" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.523 5.26l-.999 3.648 3.965-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
       Falar pelo WhatsApp
     </a>
@@ -458,7 +386,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1>Eternize momentos que merecem <em>durar para sempre</em></h1>
       <p class="lead">Transformamos flores, buquês e memórias afetivas em peças únicas, criadas para guardar histórias com delicadeza e significado.</p>
       <div class="hero-cta">
-        <a href="https://wa.me/5511930086808?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Eterniza%C3%A7%C3%A3o%20da%20Verde%20Joias." class="btn large js-open-form" target="_blank" rel="noopener">
+        <a href="https://wa.me/5511930086808?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Eterniza%C3%A7%C3%A3o%20da%20Verde%20Joias." class="btn large js-wa-lead" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.523 5.26l-.999 3.648 3.965-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
           Falar pelo WhatsApp
         </a>
@@ -653,7 +581,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <span class="eyebrow">Vamos começar</span>
       <h2>Pronta para eternizar sua história?</h2>
       <p>Fale com a Verde Joias pelo WhatsApp e descubra como transformar sua memória em uma peça única.</p>
-      <a href="https://wa.me/5511930086808?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Eterniza%C3%A7%C3%A3o%20da%20Verde%20Joias." class="btn large js-open-form" target="_blank" rel="noopener">
+      <a href="https://wa.me/5511930086808?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Eterniza%C3%A7%C3%A3o%20da%20Verde%20Joias." class="btn large js-wa-lead" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.523 5.26l-.999 3.648 3.965-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
         Entrar em contato pelo WhatsApp
       </a>
@@ -687,42 +615,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.523 5.26l-.999 3.648 3.965-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
 </a>
 
-<!-- ===================== MODAL — FORMULÁRIO DE CONTATO ===================== -->
-<div class="modal" id="contatoModal" role="dialog" aria-modal="true" aria-labelledby="contatoTitulo" aria-hidden="true">
-  <div class="modal-card">
-    <button class="modal-close" id="modalClose" type="button" aria-label="Fechar formulário">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
-    </button>
-    <div class="modal-head">
-      <span class="eyebrow">Fale com a Verde Joias</span>
-      <h3 id="contatoTitulo">Vamos eternizar sua história</h3>
-      <p>Deixe seus dados e a gente continua a conversa pelo WhatsApp.</p>
-    </div>
-    <form id="contatoForm" novalidate>
-      <div class="field">
-        <label for="f-nome">Nome</label>
-        <input type="text" id="f-nome" name="nome" placeholder="Seu nome completo" required autocomplete="name" />
-      </div>
-      <div class="field">
-        <label for="f-whats">WhatsApp</label>
-        <input type="tel" id="f-whats" name="whatsapp" placeholder="(00) 00000-0000" required autocomplete="tel" inputmode="tel" />
-      </div>
-      <div class="field">
-        <label for="f-email">E-mail</label>
-        <input type="email" id="f-email" name="email" placeholder="voce@exemplo.com" required autocomplete="email" />
-      </div>
-      <button type="submit" class="btn large">
-        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.945C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.82 9.82 0 001.523 5.26l-.999 3.648 3.965-1.607zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-        Enviar pelo WhatsApp
-      </button>
-      <div class="modal-note">
-        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-        Seus dados são usados apenas para o atendimento.
-      </div>
-    </form>
-  </div>
-</div>
-
 <script>
   /* Header com fundo ao rolar */
   const header = document.getElementById('header');
@@ -741,79 +633,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     document.getElementById('sobre').scrollIntoView({ behavior: 'smooth' });
   });
 
-  /* ===== Modal de contato (coleta Nome/WhatsApp/E-mail → abre o WhatsApp já preenchido) ===== */
-  (function () {
-    const WHATS_NUMERO = '5511930086808';
-    const SUPABASE_URL = 'https://ineqsoqfhqzuonvyyxxb.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_4W6Bdfle6nEl8Q-SoBn1vw_cD64bp9z';
-    const modal = document.getElementById('contatoModal');
-    const form = document.getElementById('contatoForm');
-    let lastFocused = null;
-
-    function openModal(e) {
-      if (e) e.preventDefault();
-      lastFocused = document.activeElement;
-      modal.classList.add('open');
-      modal.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      setTimeout(function () { document.getElementById('f-nome').focus(); }, 140);
-    }
-    function closeModal() {
-      modal.classList.remove('open');
-      modal.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      if (lastFocused) lastFocused.focus();
-    }
-
-    /* Os botoes levam direto ao WhatsApp, sem formulario (decisao de 13/12/2026).
-       O clique conta como lead para o Google Ads (evento gerar_lead no GTM)
-       e o proprio link wa.me abre a conversa com a mensagem pronta. */
-    document.querySelectorAll('.js-open-form, .wa-float').forEach(function (el) {
-      el.addEventListener('click', function () {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'gerar_lead' });
-      });
-    });
-    document.getElementById('modalClose').addEventListener('click', closeModal);
-    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
-    });
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { form.reportValidity(); return; }
-      const nome  = document.getElementById('f-nome').value.trim();
-      const whats = document.getElementById('f-whats').value.trim();
-      const email = document.getElementById('f-email').value.trim();
-
-      /* Evento de conversao para o Google Tag Manager (cadastro / lead) */
+  /* Todo botao leva direto ao WhatsApp, com a mensagem ja pronta no proprio link.
+     Nao existe formulario: o clique so avisa o Google Tag Manager (evento gerar_lead),
+     que e o que conta a conversao para o Google Ads. */
+  document.querySelectorAll('.js-wa-lead, .wa-float').forEach(function (el) {
+    el.addEventListener('click', function () {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: 'gerar_lead' });
-
-      /* Registra o lead no Supabase (fire-and-forget; keepalive conclui mesmo ao trocar de aba) */
-      try {
-        fetch(SUPABASE_URL + '/rest/v1/leads', {
-          method: 'POST',
-          headers: {
-            'apikey': SUPABASE_KEY,
-            'Authorization': 'Bearer ' + SUPABASE_KEY,
-            'Content-Type': 'application/json',
-            'Prefer': 'return=minimal'
-          },
-          body: JSON.stringify({ nome: nome, whatsapp: whats, email: email }),
-          keepalive: true
-        }).catch(function () {});
-      } catch (err) {}
-
-      const msg =
-        'Oi, Verde Joias! Vim pelo site e quero eternizar uma memória.\n\n' +
-        'Meu nome é ' + nome + '. Já quero começar. Como dou o primeiro passo?';
-      window.open('https://wa.me/' + WHATS_NUMERO + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
-      closeModal();
-      form.reset();
     });
-  })();
+  });
 </script>
 </body>
 </html>
